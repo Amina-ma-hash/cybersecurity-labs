@@ -3,7 +3,7 @@
 **Date:** 2026-12-28  
 **Tools Used:** Process Monitor (ProcMon), Process Explorer
 
-## 1. What Happened (Plain English)
+## 1. What Happened 
 Launched Notepad directly (blank, with no file argument), typed a test word, and saved `drill3.txt` to the Desktop while capturing activity in ProcMon.
 
 ## 2. Raw Fields Observed
