@@ -1,0 +1,30 @@
+title: Notepad Creating Executable or Script on Desktop
+id: 9b4e1c2a-7d3f-4e5a-8b2c-1f6d9a3e5c7b
+status: experimental
+description: Detects notepad.exe writing executable or script extensions to a user Desktop folder, rather than normal text files, based on ProcMon file-creation telemetry.
+references:
+    - https://github.com/Amina-ma-hash/cybersecurity-labs/blob/main/notepad-file-create.md
+author: Amina
+date: 2026-12-28
+tags:
+    - attack.execution
+    - attack.persistence
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\notepad.exe'
+    selection_path:
+        TargetFilename|contains: '\Desktop\'
+    selection_ext:
+        TargetFilename|endswith:
+            - '.bat'
+            - '.cmd'
+            - '.ps1'
+            - '.vbs'
+            - '.exe'
+    condition: selection_image and selection_path and selection_ext
+falsepositives:
+    - Developers or admins manually writing legitimate batch, PowerShell, or VBScript helpers in Notepad and saving them to the Desktop.
+level: medium
